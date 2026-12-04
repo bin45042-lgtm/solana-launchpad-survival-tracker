@@ -1,0 +1,14 @@
+{
+  "name": "solana-launchpad-survival-tracker",
+  "version": "1.0.0",
+  "description": "How many Solana launchpad tokens are still alive after 1h, 24h, 7d and 30d. Coingecko onchain API + Solana RPC.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "fetch": "node scripts/fetch.mjs",
+    "followup": "node scripts/fetch.mjs --followup-only",
+    "serve": "npx --yes http-server web -p 8080 -c-1"
+  }
+}

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Solana Launchpad Survival Tracker</title>
+  <meta name="description" content="How many Solana launchpad tokens still trade after 1 hour, 1 day, 1 week and 1 month? Survival curves built from Coingecko onchain data and Solana mainnet." />
+  <meta property="og:title" content="Solana Launchpad Survival Tracker" />
+  <meta property="og:description" content="Survival curves for pump.fun and other Solana launchpads, from Coingecko onchain data." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b0f17'/><path d='M5 8 C12 8 14 22 27 24' stroke='%2314f195' stroke-width='3' fill='none' stroke-linecap='round'/></svg>" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" class="logo" aria-hidden="true"><path d="M4 7 C12 7 14 22 28 25" stroke="url(#g1)" stroke-width="3.2" fill="none" stroke-linecap="round"/><defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#9945ff"/><stop offset="1" stop-color="#14f195"/></linearGradient></defs></svg>
+      <div>
+        <div class="brand-name">Launchpad Survival</div>
+        <div class="brand-sub">Solana · every launch, followed</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="pill" id="sourcePill">snapshot</span>
+      <button class="btn ghost" id="settingsBtn" title="API key settings">API key</button>
+      <button class="btn primary" id="refreshBtn">Refresh live</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">Launch cohort study · <span id="asOf">loading…</span></div>
+      <h1 id="headline">Loading the latest snapshot…</h1>
+      <p class="kicker" id="kicker"></p>
+      <div class="kpis" id="kpis"></div>
+      <div class="attrib">On-chain data powered by <a href="https://www.geckoterminal.com/?utm_source=launchpad-survival&utm_medium=referral" target="_blank" rel="noopener">GeckoTerminal</a> via the <a href="https://www.coingecko.com/en/api?utm_source=launchpad-survival&utm_medium=referral" target="_blank" rel="noopener">Coingecko API</a> · launches sampled from Solana mainnet</div>
+    </section>
+
+    <section class="card" id="curveCard">
+      <div class="card-head">
+        <div>
+          <h2>Survival curve</h2>
+          <p class="sub">Share of pump.fun launches still trading, by age. Shaded band = 95% confidence interval. Hover a point for details.</p>
+        </div>
+        <div class="seg" id="curveToggle"><button data-mode="hour" class="on">Trading this hour</button><button data-mode="day">Traded in past 24h</button></div>
+      </div>
+      <div class="legend" id="curveLegend" style="margin-bottom:8px"></div>
+      <div class="chart" id="curve"></div>
+      <div class="attrib small">Data: <a href="https://www.coingecko.com/en/api?utm_source=launchpad-survival&utm_medium=referral" target="_blank" rel="noopener">Coingecko API</a> (onchain token &amp; pool data) · Launch times: Solana mainnet</div>
+    </section>
+
+    <section class="grid2">
+      <div class="card insight" id="insightCard">
+        <h2>What the numbers mean</h2>
+        <div id="insight"></div>
+        <div class="attrib small">Auto-written from the numbers on this page. Data by <a href="https://www.coingecko.com/en/api?utm_source=launchpad-survival&utm_medium=referral" target="_blank" rel="noopener">Coingecko</a>.</div>
+      </div>
+      <div class="card" id="checkCard">
+        <h2>Check a token</h2>
+        <p class="sub">Paste a Solana token mint. We read its pools from Coingecko and compare it with launches of the same age.</p>
+        <form id="checkForm" class="check-form">
+          <input id="mintInput" placeholder="e.g. …pump mint address" autocomplete="off" spellcheck="false" />
+          <button class="btn primary" type="submit">Check</button>
+        </form>
+        <div id="checkOut" class="check-out"></div>
+        <div id="odds"></div>
+        <div class="attrib small">On-chain data powered by <a href="https://www.geckoterminal.com/?utm_source=launchpad-survival&utm_medium=referral" target="_blank" rel="noopener">GeckoTerminal</a> / <a href="https://www.coingecko.com/en/api?utm_source=launchpad-survival&utm_medium=referral" target="_blank" rel="noopener">Coingecko API</a></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><div><h2>Cohorts</h2><p class="sub">Each row is a group of launches born at the same time, checked at the same moment.</p></div></div>
+      <div class="table-wrap"><table class="cohorts" id="cohortTable"></table></div>
+      <div class="attrib small">Data: <a href="https://www.coingecko.com/en/api?utm_source=launchpad-survival&utm_medium=referral" target="_blank" rel="noopener">Coingecko API</a> · Solana mainnet</div>
+    </section>
+
+    <section class="card" id="padsCard">
+      <div class="card-head"><div><h2>Launchpads compared</h2><p class="sub" id="padsSub">How old are the pools people are actually trading today? Busiest pools per venue by 24h transactions, split by pool age.</p></div><div class="legend" id="ageLegend"></div></div>
+      <div id="pads"></div>
+      <div id="mega"></div>
+      <div id="followups"></div>
+      <div class="attrib small">On-chain data powered by <a href="https://www.geckoterminal.com/?utm_source=launchpad-survival&utm_medium=referral" target="_blank" rel="noopener">GeckoTerminal</a> / <a href="https://www.coingecko.com/en/api?utm_source=launchpad-survival&utm_medium=referral" target="_blank" rel="noopener">Coingecko API</a></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><div><h2>Survivors leaderboard</h2><p class="sub">Sampled launches from the 1-day cohort and older (about 22 hours+) that still had trades in the past 24 hours, ranked by 24h volume. Line = last 7 days of price (4h candles).</p></div></div>
+      <div class="table-wrap"><table class="leader" id="leaderTable"></table></div>
+      <div class="attrib small">Price &amp; volume data provided by <a href="https://www.coingecko.com/en/api?utm_source=launchpad-survival&utm_medium=referral" target="_blank" rel="noopener">Coingecko</a> (pool OHLCV)</div>
+    </section>
+
+    <section class="card method" id="method"></section>
+  </main>
+
+  <footer>
+    <div>Built for the Coingecko × Superteam <em>Long Tail</em> hackathon. Not financial advice.</div>
+    <div class="attrib">On-chain data powered by <a href="https://www.geckoterminal.com/?utm_source=launchpad-survival&utm_medium=referral" target="_blank" rel="noopener">GeckoTerminal</a> · Powered by <a href="https://www.coingecko.com/en/api?utm_source=launchpad-survival&utm_medium=referral" target="_blank" rel="noopener">Coingecko API</a></div>
+  </footer>
+
+  <dialog id="settings">
+    <form method="dialog" class="settings">
+      <h3>Coingecko API key</h3>
+      <p class="sub">Optional. Without a key, live refresh uses the public GeckoTerminal API (slow, rate-limited). Your key stays in this browser (localStorage) and is sent only to Coingecko.</p>
+      <label>Plan
+        <select id="planSel"><option value="pro">Pro / Analyst (pro-api.coingecko.com)</option><option value="demo">Demo (api.coingecko.com)</option></select>
+      </label>
+      <label>API key <input id="keyInput" type="password" placeholder="CG-…" autocomplete="off" /></label>
+      <div class="row"><button class="btn ghost" value="clear" id="clearKey">Clear</button><button class="btn primary" value="save" id="saveKey">Save</button></div>
+    </form>
+  </dialog>
+  <div id="tooltip" class="tooltip" hidden></div>
+  <div id="toast" class="toast" hidden></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

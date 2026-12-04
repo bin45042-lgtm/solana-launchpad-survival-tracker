@@ -31,9 +31,9 @@ Without a key, skip `npm run fetch`: the site reads the bundled snapshot. Deploy
 
 **Snapshot coverage:** built with the CoinGecko Pro API (Analyst plan). 2,248 pump.fun launches in 10 cohorts (1h–30d), born 31 Oct 2026 14:15 UTC – 2 Dec 2026 13:05 UTC, status checked 2 Dec 2026 14:07 UTC; 2,802 megafilter pools across 6 launchpads (pump.fun curve, PumpSwap, Meteora DBC, Raydium LaunchLab, Bags.fm, letsbonk.fun); 1,200 busiest pools (6 venues × 200); 504 fresh pools from `/new_pools`. About 390 CoinGecko API calls.
 
-**Links (fill in before submitting):**
+**Links:**
 - Live app: https://bin45042-lgtm.github.io/solana-launchpad-survival-tracker/
 - GitHub repo: https://github.com/bin45042-lgtm/solana-launchpad-survival-tracker
-- Demo video (≤3 min): `<YouTube / Loom / X link>` (local file: `docs/demo.mp4`)
+- Demo video (≤3 min): https://youtu.be/0G8MGxApyPw (local file: `docs/demo.mp4`)
 
 **Built:** from 1 December 2026 onward, for this hackathon. MIT licensed. Not financial advice.

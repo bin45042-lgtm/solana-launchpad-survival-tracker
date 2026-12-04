@@ -8,7 +8,7 @@ Built for the Coingecko × Superteam **Long Tail** hackathon, track **Analytics,
 
 - **Live demo:** https://bin45042-lgtm.github.io/solana-launchpad-survival-tracker/
 - **Repo:** https://github.com/bin45042-lgtm/solana-launchpad-survival-tracker
-- **Demo video (about 2 min):** `<your YouTube / Loom link>` (file: [`docs/demo.mp4`](docs/demo.mp4))
+- **Demo video (about 2 min):** https://youtu.be/0G8MGxApyPw (file: [`docs/demo.mp4`](docs/demo.mp4))
 
 ![Hero and survival curve](docs/screenshots/1-hero-and-curve.png)
 
